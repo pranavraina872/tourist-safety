@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html">
+<head>
+    <title>Tourist Reports</title>
+</head>
+
+<body><!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Tourist Reports</title>
+
+    ```
+    <style>
+
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(120deg,#e3f2fd,#f5f7fa);
+            margin:0;
+            padding:30px;
+        }
+
+        h2{
+            text-align:center;
+            color:#333;
+            margin-bottom:30px;
+        }
+
+        table{
+            width:90%;
+            margin:auto;
+            border-collapse:collapse;
+            background:white;
+            box-shadow:0 5px 15px rgba(0,0,0,0.1);
+            border-radius:8px;
+            overflow:hidden;
+        }
+
+        th{
+            background:#1976d2;
+            color:white;
+            padding:12px;
+            text-transform:uppercase;
+            font-size:14px;
+        }
+
+        td{
+            padding:12px;
+            text-align:center;
+            border-bottom:1px solid #eee;
+        }
+
+        tr:hover{
+            background:#f1f7ff;
+        }
+
+        .sos-btn{
+            background:red;
+            color:white;
+            border:none;
+            padding:8px 14px;
+            border-radius:5px;
+            cursor:pointer;
+            font-weight:bold;
+            transition:0.3s;
+        }
+
+        .sos-btn:hover{
+            background:#c40000;
+            transform:scale(1.05);
+        }
+
+        .safe{
+            color:green;
+            font-weight:bold;
+        }
+
+        .danger{
+            color:red;
+            font-weight:bold;
+        }
+
+        .back-link{
+            display:block;
+            text-align:center;
+            margin-top:25px;
+            font-size:16px;
+            text-decoration:none;
+            color:#1976d2;
+            font-weight:bold;
+        }
+
+        .back-link:hover{
+            text-decoration:underline;
+        }
+
+    </style>
+    ```
+
+</head>
+
+<body>
+
+<h2>🌍 Tourist Safety Reports</h2>
+
+<table>
+
+    ```
+    <tr>
+        <th>Name</th>
+        <th>Location</th>
+        <th>Issue</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Status</th>
+        <th>SOS</th>
+        <th>Action</th>
+    </tr>
+
+    <tr th:each="r : ${reports}">
+        <td th:text="${r.touristName}"></td>
+        <td th:text="${r.touristLocation}"></td>
+        <td th:text="${r.issueType}"></td>
+        <td th:text="${r.touristEmail}"></td>
+        <td th:text="${r.touristPhone}"></td>
+        <td th:text="${r.status}"></td>
+
+        <td th:text="${r.sosfeature} ? 'SOS Activated' : 'Safe'"
+            th:classappend="${r.sosfeature} ? 'danger' : 'safe'">
+        </td>
+
+        <td>
+            <a th:href="@{/sos/{id}(id=${r.id})}">
+                <button class="sos-btn">SOS</button>
+            </a>
+        </td>
+
+    </tr>
+    ```
+
+</table>
+
+<a href="/" class="back-link">⬅ Back to Report Form</a>
+
+</body>
+</html>
+</body>
+</html>
